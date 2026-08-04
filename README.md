@@ -9,7 +9,6 @@ Anthropic Claude API üzerine kurulu, kişisel kullanım için geliştirilmiş �
 ## Özellikler
 
 - 🤖 **Claude API entegrasyonu** — çok turlu, bağlamı koruyan sohbet
-- 🌍 **Çok dilli yanıt desteği** — Türkçe, İngilizce, Rusça, Kırgızca arasında seçim yapılabilir arayüz
 - 💬 **Kalıcı sohbet geçmişi** — SQLite veritabanında oturum bazlı kayıt (`chat_history.db`)
 - 📲 **Telegram bildirimleri** — her yeni mesajda anlık bildirim
 - 🎨 **Özel görsel kimlik** — koyu tema, amber/camgöbeği vurgu renkleri, animasyonlu binary arka plan, embedded sistemler temalı tasarım dili
