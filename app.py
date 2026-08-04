@@ -7,15 +7,15 @@ from dotenv import load_dotenv
 import gradio as gr
 import requests
 
-# .env dosyasındaki değişkenleri yükle
+
 load_dotenv()
 
-# API Anahtarlarını Al
+
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
-# Anthropic Client Başlat
+
 client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
 SYSTEM_PROMPT = (
@@ -23,7 +23,7 @@ SYSTEM_PROMPT = (
 )
 MODEL_NAME = "claude-haiku-4-5-20251001"
 
-# --- Veritabanı Ayarları ---
+
 DB_PATH = os.getenv("CHAT_DB_PATH", "chat_history.db")
 
 
@@ -93,13 +93,13 @@ def predict(user_message, history, session_id):
   if not user_message.strip():
     return
 
-  # Telegram bildirimi
+ 
   send_telegram_notification(f"Yeni mesaj:\n{user_message[:200]}")
 
-  # Kullanıcı mesajını DB'ye kaydet
+ 
   save_message(session_id, "user", user_message)
 
-  # "Düşünüyor" göstergesi
+  
   yield "🤔 *Düşünüyor...*"
 
   clean_history = [
@@ -107,7 +107,6 @@ def predict(user_message, history, session_id):
   ]
   messages = clean_history + [{"role": "user", "content": user_message}]
 
-  # Claude API Çağrısı
   try:
     response = client.messages.create(
         model=MODEL_NAME,
@@ -129,13 +128,13 @@ def predict(user_message, history, session_id):
     print(f"[Beklenmeyen Hata] {e}")
     bot_response = "Üzgünüm, beklenmeyen bir hata oluştu."
 
-  # Asistan yanıtını kaydet
+  
   save_message(session_id, "assistant", bot_response)
 
   yield bot_response
 
 
-# --- Görsel Tema ---
+
 theme = gr.themes.Base(
     primary_hue=gr.themes.colors.amber,
     secondary_hue=gr.themes.colors.cyan,
@@ -475,7 +474,7 @@ WELCOME_PLACEHOLDER = """
 with gr.Blocks(
     title="Personal AI Assistant & Automation Gateway", theme=theme, css=CUSTOM_CSS
 ) as demo:
-    # Oturum bazlı State bileşeni
+    
     session_state = gr.State(new_session_id)
 
     gr.HTML(BINARY_RAIN_HTML)
