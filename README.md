@@ -1,39 +1,46 @@
-# Personal AI Assistant & Automation Gateway
+# Personal AI Assistant
 
-Anthropic Claude API üzerine kurulu, kişisel kullanım için geliştirilmiş çok dilli bir yapay zeka asistanı. Gradio ile hazırlanmış özel bir arayüzü, SQLite üzerinde kalıcı sohbet geçmişi ve Telegram entegrasyonu ile gerçek zamanlı bildirimleri barındırır.
+A personal AI assistant powered by the Anthropic Claude API. The project includes a Gradio web interface, persistent chat history with SQLite, and optional Telegram notifications for new messages.
 
-**Geliştirici:** [Atai Beisheev](https://github.com/Atai04)
+**Developer:** [Atai Beisheev](https://github.com/Atai04)
 
 ---
 
-## Özellikler
+## Features
 
-- 🤖 **Claude API entegrasyonu** — çok turlu, bağlamı koruyan sohbet
-- 💬 **Kalıcı sohbet geçmişi** — SQLite veritabanında oturum bazlı kayıt (`chat_history.db`)
-- 📲 **Telegram bildirimleri** — her yeni mesajda anlık bildirim
-- 🎨 **Özel görsel kimlik** — koyu tema, amber/camgöbeği vurgu renkleri, animasyonlu binary arka plan, embedded sistemler temalı tasarım dili
-- 🆕 **Oturum yönetimi** — tek tıkla yeni sohbet başlatma, oturumlar veritabanında birbirinden izole
-- 📱 **Mobil uyumlu arayüz**
+- 🤖 Chat with Anthropic Claude using a context-aware conversation
+- 💬 Persistent chat history stored in SQLite
+- 📲 Optional Telegram notifications for incoming messages
+- 🎨 Simple dark-themed interface with custom CSS
+- 🆕 Start a new chat session with a single click
+- 📱 Responsive layout for desktop and mobile
 
-## Teknoloji Yığını
+## Tech Stack
 
-| Katman | Teknoloji |
-|---|---|
+| Layer | Technology |
+| --- | --- |
 | LLM | Anthropic Claude API (`claude-haiku-4-5`) |
-| Arayüz | Gradio 6.x (özel tema + CSS) |
-| Veritabanı | SQLite |
-| Bildirimler | Telegram Bot API |
-| Dil | Python 3.12 |
+| Frontend | Gradio 6.x |
+| Database | SQLite |
+| Notifications | Telegram Bot API |
+| Language | Python 3.12 |
 
-## Kurulum
+## Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Atai04/personal-ai-chatbot.git
 cd personal-ai-chatbot
+```
+
+Install the dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-`.env` dosyası oluştur:
+Create a `.env` file in the project root:
 
 ```env
 ANTHROPIC_API_KEY=your_anthropic_api_key
@@ -41,32 +48,36 @@ TELEGRAM_BOT_TOKEN=your_telegram_bot_token
 TELEGRAM_CHAT_ID=your_telegram_chat_id
 ```
 
-Çalıştır:
+Run the application:
 
 ```bash
 python3 app.py
 ```
 
-Tarayıcıda `http://127.0.0.1:7860` adresini aç.
-
-## Proje Yapısı
+Then open:
 
 ```
-├── app.py              # Ana uygulama (Gradio arayüzü + Claude API mantığı)
-├── bot_avatar.png       # Bot avatarı
-├── user_avatar.png      # Kullanıcı avatarı
-├── favicon.png           # Tarayıcı sekmesi ikonu
-├── requirements.txt      # Python bağımlılıkları
-├── .env                  # API anahtarları (repoya dahil edilmez)
-└── chat_history.db       # SQLite veritabanı (çalışma zamanında oluşur)
+http://127.0.0.1:7860
 ```
 
-## Yol Haritası
+## Project Structure
 
-- [ ] Gerçek zamanlı (token bazlı) streaming yanıt
-- [ ] Hugging Face Spaces üzerinde canlı demo
-- [ ] Basit kullanım istatistikleri paneli
+```text
+├── app.py               # Main application
+├── bot_avatar.png       # Assistant avatar
+├── user_avatar.png      # User avatar
+├── favicon.png          # Browser icon
+├── requirements.txt     # Project dependencies
+├── .env                 # Environment variables (not tracked)
+└── chat_history.db      # SQLite database (created automatically)
+```
 
-## Lisans
+## Roadmap
 
-MIT
+- [ ] Real-time response streaming
+- [ ] Deploy to Hugging Face Spaces
+- [ ] Basic usage statistics
+
+## License
+
+This project is licensed under the MIT License.
