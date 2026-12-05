@@ -1,4 +1,18 @@
+---
+title: Personal AI Assistant
+emoji: 🤖
+colorFrom: yellow
+colorTo: indigo
+sdk: gradio
+sdk_version: 5.29.0
+app_file: app.py
+pinned: false
+license: mit
+---
+
 # Personal AI Assistant
+
+**Live Demo (Hugging Face Spaces):** [https://huggingface.co/spaces/Atai04/personal-ai-assistant](https://huggingface.co/spaces/Atai04/personal-ai-assistant)
 
 A personal AI assistant powered by the Anthropic Claude API. The project includes a Gradio web interface, persistent chat history with SQLite, and optional Telegram notifications for new messages.
 
@@ -75,7 +89,7 @@ http://127.0.0.1:7860
 ## Roadmap
 
 - [ ] Real-time response streaming
-- [ ] Deploy to Hugging Face Spaces
+- [x] Deploy to Hugging Face Spaces
 - [ ] Basic usage statistics
 
 ## License

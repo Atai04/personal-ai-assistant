@@ -24,7 +24,7 @@ SYSTEM_PROMPT = (
 MODEL_NAME = "claude-haiku-4-5-20251001"
 
 
-DB_PATH = os.getenv("CHAT_DB_PATH", "chat_history.db")
+DB_PATH = os.getenv("CHAT_DB_PATH", "/tmp/chat_history.db")
 
 
 def init_db():
@@ -102,8 +102,14 @@ def predict(user_message, history, session_id):
   
   yield "🤔 *Düşünüyor...*"
 
+  if not ANTHROPIC_API_KEY:
+    yield "⚠️ `ANTHROPIC_API_KEY` henüz yapılandırılmadı. Lütfen Space ayarlarından API anahtarını ekleyin."
+    return
+
   clean_history = [
-      {"role": m["role"], "content": m["content"]} for m in history
+      {"role": m["role"], "content": m["content"]}
+      for m in history
+      if isinstance(m, dict) and "role" in m and "content" in m
   ]
   messages = clean_history + [{"role": "user", "content": user_message}]
 
@@ -481,6 +487,7 @@ with gr.Blocks(
     gr.HTML(HEADER_HTML)
 
     chatbot_widget = gr.Chatbot(
+        type="messages",
         avatar_images=("user_avatar.png", "bot_avatar.png"),
         placeholder=WELCOME_PLACEHOLDER,
         height=520,
@@ -489,6 +496,7 @@ with gr.Blocks(
 
     chat_interface = gr.ChatInterface(
         fn=predict,
+        type="messages",
         chatbot=chatbot_widget,
         additional_inputs=[session_state],
         examples=[
@@ -508,4 +516,8 @@ with gr.Blocks(
     )
 
 if __name__ == "__main__":
-  demo.launch(favicon_path="favicon.png")
+  demo.launch(
+      favicon_path="favicon.png",
+      server_name="0.0.0.0",
+      server_port=int(os.getenv("PORT", "7860")),
+  )
